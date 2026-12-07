@@ -1,38 +1,14 @@
 # Changelog
 
-## 1.0.0-rc.6 (2026-11-22)
-
-The sixth release candidate: rc.5 and the changes under "Since 1.0.0-rc.5"
-below. Cargo only takes it when asked for: `shopify_api = "=1.0.0-rc.6"`.
-
-## 1.0.0-rc.5 (2026-11-14)
-
-The fifth release candidate: rc.4 and the changes under "Since 1.0.0-rc.4"
-below. Cargo only takes it when asked for: `shopify_api = "=1.0.0-rc.5"`.
-
-## 1.0.0-rc.4 (2026-11-08)
-
-The fourth release candidate: rc.3 and the changes under "Since 1.0.0-rc.3"
-below. Cargo only takes it when asked for: `shopify_api = "=1.0.0-rc.4"`.
-
-## 1.0.0-rc.3 (2026-10-27)
-
-The third release candidate: rc.2 and the changes under "Since 1.0.0-rc.2"
-below. Cargo only takes it when asked for: `shopify_api = "=1.0.0-rc.3"`.
-
-## 1.0.0-rc.2 (2026-10-27)
-
-The second release candidate: rc.1 and the changes under "Since 1.0.0-rc.1"
-below. Cargo only takes it when asked for: `shopify_api = "=1.0.0-rc.2"`.
-
-## 1.0.0-rc.1 (2026-10-26)
-
-The release candidate of 1.0.0: everything under 1.0.0 below. Cargo only
-takes it when asked for: `shopify_api = "=1.0.0-rc.1"`.
-
-## 1.0.0 (Unreleased)
+## 1.0.0 (2026-12-07)
 
 A rewrite around operations checked at compile time. See [MIGRATION.md](MIGRATION.md).
+The changes from one release candidate to the next are under "Since 1.0.0-rc.N".
+
+### Since 1.0.0-rc.6
+
+- Security: `serde_json` 1.0.157 (`Cargo.toml` and `Cargo.lock`) for [RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649) and [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650); `Cargo.lock` refreshed (including replacing yanked `pin-project-lite` 0.2.17).
+- Tooling: Rust 1.100.1 and `cargo-deny` 0.22.3 in `mise.toml`, `jdx/mise-action` 5.3.0 in CI.
 
 ### Since 1.0.0-rc.5
 
@@ -98,8 +74,8 @@ A rewrite around operations checked at compile time. See [MIGRATION.md](MIGRATIO
 ### Changed
 
 - Tokens: 0.10 renewed a token before it expired and saved it with a `TokenStore`. 1.0 also renews when Shopify refuses one with a `401`; one renewal serves every clone of a client and the requests waiting for it; it runs in a task of its own, so a cancelled request does not lose a rotated refresh token; a failed renewal answers the requests waiting for it. Until a renewed token is saved, nothing is sent: each call tries a failed save again first, and fails with `Error::TokenStore`. A refresh answer without a refresh token keeps the current one. `Auth::with_token` starts from a stored token.
-- Bulk operations: 0.10 ran, read, listed and waited for them, with typed statuses. 1.0 adds `bulk_query_rows` (the whole cycle), `start_bulk_mutation_text` (uploads the JSONL), `cancel_bulk_operation`, and polling that starts at one second and backs off. `BulkOperation` has numbers for its counts and `DateTime<Utc>` for its dates; `BulkOperationStatus` and `BulkOperationType` serialize as Shopify writes them (`"COMPLETED"`, an unknown one as its text) and round-trip.
-- Webhook subscriptions: 0.10 listed, added, deleted and auto-configured them. 1.0 has `webhook_subscriptions` (every page), `create_`, `update_` (in place, new) and `delete_webhook_subscription`, and `sync_webhook_subscriptions`, which updates in place, creates before it deletes, and returns what it did. `WebhookSubscription` dates are `DateTime<Utc>`. Subscriptions are JSON only: `WebhookSubscriptionSpec` has no format, and `sync_webhook_subscriptions` updates an XML subscription of a desired topic and address to JSON.
+- Bulk operations: 0.10 ran, read, listed and waited for them, with typed statuses. 1.0 adds `bulk_query_rows` (the whole cycle), `start_bulk_mutation_text` (uploads the JSONL), `cancel_bulk_operation`, and polling that starts at one second and backs off. `BulkOperation` has numbers for its counts and `jiff::Timestamp` for its dates; `BulkOperationStatus` and `BulkOperationType` serialize as Shopify writes them (`"COMPLETED"`, an unknown one as its text) and round-trip.
+- Webhook subscriptions: 0.10 listed, added, deleted and auto-configured them. 1.0 has `webhook_subscriptions` (every page), `create_`, `update_` (in place, new) and `delete_webhook_subscription`, and `sync_webhook_subscriptions`, which updates in place, creates before it deletes, and returns what it did. `WebhookSubscription` dates are `jiff::Timestamp`. Subscriptions are JSON only: `WebhookSubscriptionSpec` has no format, and `sync_webhook_subscriptions` updates an XML subscription of a desired topic and address to JSON.
 - Webhook verification: 0.10 checked the HMAC. `Webhook::verify` also reads the headers (topic, shop, IDs; with or without `X-`, in any case, from any `(name, value)` pairs, `&http::HeaderMap` included), accepts several secrets during a rotation, and verifies JSON webhooks only, refusing a body whose first byte is not `{` (whitespace and a byte order mark before it included): the launch queries, session tokens and app proxy requests the client secret also signs, which an app proxy query can make read as XML, or as JSON after a tab, can never pass for a webhook. `Webhook::verify_payload_shop` checks that a destructive webhook names, in its payload, the unsigned shop of its headers. `Debug` of a `Webhook` shows the length of its body, not the body.
 - Schema download: `download_admin_schema` takes the client's `ApiVersion`.
 - `ShopDomain` refuses anything but `<name>` or `<name>.myshopify.com`, `http://` included; 0.10 appended `.myshopify.com` to any text.
@@ -121,7 +97,37 @@ A rewrite around operations checked at compile time. See [MIGRATION.md](MIGRATIO
 ### Packaging
 
 - The three crates are released together, each requiring the exact version of the others, and published at once (`cargo publish --workspace`). Each package includes the license. `cargo test` of the published `shopify_api` runs offline.
-- Security: `Cargo.lock` picks up `ctutils` 0.4.6 for RUSTSEC-2026-0385. chrono 0.4.39 or newer.
+- Security: `Cargo.lock` picks up `ctutils` 0.4.6 for RUSTSEC-2026-0385.
+
+## 1.0.0-rc.6 (2026-11-22)
+
+The sixth release candidate: rc.5 and the changes under "Since 1.0.0-rc.5"
+above. Cargo only takes it when asked for: `shopify_api = "=1.0.0-rc.6"`.
+
+## 1.0.0-rc.5 (2026-11-14)
+
+The fifth release candidate: rc.4 and the changes under "Since 1.0.0-rc.4"
+above. Cargo only takes it when asked for: `shopify_api = "=1.0.0-rc.5"`.
+
+## 1.0.0-rc.4 (2026-11-08)
+
+The fourth release candidate: rc.3 and the changes under "Since 1.0.0-rc.3"
+above. Cargo only takes it when asked for: `shopify_api = "=1.0.0-rc.4"`.
+
+## 1.0.0-rc.3 (2026-10-27)
+
+The third release candidate: rc.2 and the changes under "Since 1.0.0-rc.2"
+above. Cargo only takes it when asked for: `shopify_api = "=1.0.0-rc.3"`.
+
+## 1.0.0-rc.2 (2026-10-27)
+
+The second release candidate: rc.1 and the changes under "Since 1.0.0-rc.1"
+above. Cargo only takes it when asked for: `shopify_api = "=1.0.0-rc.2"`.
+
+## 1.0.0-rc.1 (2026-10-26)
+
+The release candidate of 1.0.0: everything under 1.0.0 above. Cargo only
+takes it when asked for: `shopify_api = "=1.0.0-rc.1"`.
 
 ## 0.10.1
 
