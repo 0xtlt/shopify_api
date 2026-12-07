@@ -1,7 +1,7 @@
 # Toolchain and tasks. Run `mise install` once, then `mise run <task>` (`mise tasks` lists them).
 [tools]
-rust = { version = "1.99.1", profile = "minimal", components = "clippy,rustfmt" }
-cargo-deny = "0.20.2"
+rust = { version = "1.100.1", profile = "minimal", components = "clippy,rustfmt" }
+cargo-deny = "0.22.3"
 
 [env]
 RUST_BACKTRACE = "1"

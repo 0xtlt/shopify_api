@@ -21,8 +21,9 @@ help: the following other types implement trait `StartBulkQuery<M>`
 note: required by a bound in `bulk::<impl Shopify>::start_bulk_query`
  --> src/bulk.rs
   |
+  | impl Shopify {
+...
   |     pub async fn start_bulk_query<M>(
-  |                  ---------------- required by a bound in this associated function
   |         &self,
   |         query: impl StartBulkQuery<M>,
   |                     ^^^^^^^^^^^^^^^^^ required by this bound in `bulk::<impl Shopify>::start_bulk_query`
