@@ -1,12 +1,28 @@
-# shopify_api
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/header-dark.png">
+    <img alt="shopify_api" src="assets/brand/header-light.png" width="476" height="108">
+  </picture>
+</p>
 
-[![crates.io](https://img.shields.io/crates/v/shopify_api.svg)](https://crates.io/crates/shopify_api)
-[![Documentation](https://docs.rs/shopify_api/badge.svg)](https://docs.rs/shopify_api)
-[![MIT licensed](https://img.shields.io/crates/l/shopify_api.svg)](./LICENSE.txt)
-[![CI](https://github.com/0xtlt/shopify_api/actions/workflows/ci.yml/badge.svg)](https://github.com/0xtlt/shopify_api/actions/workflows/ci.yml)
+<h3 align="center">Compile-time checked Shopify Admin GraphQL client for Rust.</h3>
 
-A Shopify Admin GraphQL client for Rust, whose operations are checked against
-Shopify's schema while your crate compiles.
+<p align="center">Operations validated against Shopify's schema as your crate compiles. Zero codegen scripts.</p>
+
+<p align="center">
+  <a href="https://crates.io/crates/shopify_api"><img alt="crates.io: shopify_api" src="https://img.shields.io/crates/v/shopify_api?style=flat&label=shopify_api&labelColor=0d1117&color=5e8e3e"></a>&nbsp;
+  <a href="https://docs.rs/shopify_api"><img alt="docs.rs: shopify_api" src="https://img.shields.io/docsrs/shopify_api?style=flat&label=docs.rs&labelColor=0d1117&color=1f2430"></a>&nbsp;
+  <a href="https://github.com/0xtlt/shopify_api/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/0xtlt/shopify_api/ci.yml?branch=master&style=flat&label=ci&labelColor=0d1117"></a>&nbsp;
+  <a href="./LICENSE.txt"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-1f2430?style=flat&labelColor=0d1117"></a>
+</p>
+
+<p align="center">
+  <a href="#install">Install</a> &nbsp;·&nbsp;
+  <a href="#operations">Operations</a> &nbsp;·&nbsp;
+  <a href="#tokens">Tokens</a> &nbsp;·&nbsp;
+  <a href="#webhooks">Webhooks</a> &nbsp;·&nbsp;
+  <a href="https://docs.rs/shopify_api">Docs</a>
+</p>
 
 ```rust,no_run
 use shopify_api::{Auth, Shopify, graphql};
